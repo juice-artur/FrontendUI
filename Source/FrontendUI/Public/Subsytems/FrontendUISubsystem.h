@@ -6,6 +6,15 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "FrontendUISubsystem.generated.h"
 
+class UWidget_ActivatableBase;
+struct FGameplayTag;
+class UWidget_PrimaryLayout;
+enum class EAsyncPushWidgetState : uint8
+{
+	OnCreatedBeforePush,
+	AfterPush
+};
+
 UCLASS()
 class FRONTENDUI_API UFrontendUISubsystem : public UGameInstanceSubsystem
 {
@@ -20,6 +29,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void
 	RegisterCreatedPrimaryLayoutWidget(UWidget_PrimaryLayout* InCreatedWidget);
+	
+	void PushSoftWidgetToStackAsync(const FGameplayTag& InWidgetStackTag,
+		TSoftClassPtr<UWidget_ActivatableBase> InSoftWidgetClass, TFunction<void(EAsyncPushWidgetState,
+			UWidget_ActivatableBase*)> AysncPushStateCallback);
 
 private:
 	UPROPERTY(Transient)
